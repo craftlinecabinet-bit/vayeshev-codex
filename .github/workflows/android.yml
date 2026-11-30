@@ -1,0 +1,51 @@
+name: Independent Android test app
+on:
+  push:
+    branches: [codex/phone-test]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: codex-android-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci && npm run sync
+      - name: Restore permanent signing key
+        env:
+          KEY_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEY_BASE64" || { echo 'Add the independent Codex signing key secret first.'; exit 1; }
+          printf '%s' "$KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/codex-release.p12"
+      - name: Check and build
+        working-directory: android
+        env:
+          VAYESHEV_KEYSTORE: ${{ runner.temp }}/codex-release.p12
+          VAYESHEV_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          export VAYESHEV_VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))
+          ./gradlew --no-daemon :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+      - name: Save install file
+        run: cp android/app/build/outputs/apk/release/app-release.apk Vayeshev-Codex-0.1.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Vayeshev-Codex
+          path: Vayeshev-Codex-0.1.0.apk
+      - name: Publish separate release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="codex-test-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" Vayeshev-Codex-0.1.0.apk --target "$GITHUB_SHA" --title "Vayeshev Codex phone test ${GITHUB_RUN_NUMBER}" --notes "Independent Codex build. Install alongside Claude's app. Phone and Tesla acceptance checks are still required; see README."

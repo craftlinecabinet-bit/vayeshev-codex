@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+ <item><shape><solid android:color="#1d4a87"/></shape></item>
+ <item android:left="18dp" android:right="18dp" android:top="18dp" android:bottom="18dp" android:drawable="@drawable/codex_icon"/>
+ <item android:width="21dp" android:height="21dp" android:gravity="bottom|right" android:right="22dp" android:bottom="22dp"><shape android:shape="oval"><solid android:color="#1a9a80"/><stroke android:width="2dp" android:color="#ffffff"/></shape></item>
+</layer-list>
