@@ -1,3 +1,19 @@
+# Start practice — version 0.4.0
+
+The default flow now opens directly on **Start practice**. Start while parked with the phone connected to the car and the app kept on screen. The app prepares any recordings needed for this session, plays the whole pasuk, then invites you to lein after the beep. It gives brief provisional melody feedback and offers the next pasuk or a repeat. No calibration or timing-approval setup is required.
+
+Say **play next**, **okay play next**, **let’s repeat**, **repeat**, **play it again**, **pause**, **continue**, or **stop** when it is your turn or when asked after feedback. A short English request instead of leining is interpreted as a command, not graded as a reading. Pause keeps listening locally for continue/stop while the app remains open. Commands cannot interrupt reference playback; the large buttons can. Silence after the feedback advances to the next pasuk. Your place is saved. Defaults: ten pesukim in order; starting pasuk and speed under **Choose where to start**.
+
+Feedback says **No clear trop difference found** or **Possible trop difference near word ...**, and plays the relevant reference phrase. This is an experimental melody comparison, not a verified pronunciation judgment. It does not certify havara or silently award mastery. Exact word positions remain estimated. Improving real-voice melody accuracy and reliable havara assessment are unfinished work, not solved by this interface change.
+
+The optional **More** screen contains sensitivity calibration, maftir references, speaker settings and help report. The header opens the existing reader. Your independent Codex data and package remain separate from Claude’s app.
+
+Validation: 30 app tests at implementation check; Android build/unit/lint checks; natural-command model tested with six synthesized commands, two negative phrases, and22 actual Fessel snippets. These checks do not establish your voice or Tesla routing. Independent review findings and fixes are recorded in TEST-STATUS.md.
+
+---
+
+## Earlier Phase 2 documentation (the old setup flow)
+
 # Phase 2 — phone and parked-car test
 
 Version 0.3.1 is an independent **Vayeshev Codex** update. Install it over the existing Codex app, without uninstalling. Saved recordings and learning progress remain. Claude's app is unchanged.

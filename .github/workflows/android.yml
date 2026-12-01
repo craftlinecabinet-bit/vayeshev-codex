@@ -39,14 +39,14 @@ jobs:
           export VAYESHEV_VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))
           ./gradlew --no-daemon :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
       - name: Save install file
-        run: cp android/app/build/outputs/apk/release/app-release.apk Vayeshev-Codex-0.3.1.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk Vayeshev-Codex-0.4.0.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Vayeshev-Codex
-          path: Vayeshev-Codex-0.3.1.apk
+          path: Vayeshev-Codex-0.4.0.apk
       - name: Publish separate release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="codex-test-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" Vayeshev-Codex-0.3.1.apk --target "$GITHUB_SHA" --title "Vayeshev Codex phone test ${GITHUB_RUN_NUMBER}" --notes "Car-audio test update 0.3.1: built-in spoken instructions, independent sound tests, speaker selection, media-volume diagnostics, and offline voice commands (again, next, play it, stop) during announced command windows. Includes the offline voice model, so the APK is larger. Install over Vayeshev Codex to retain progress. Real Tesla audio and voice-command accuracy still require Michael's parked test. See PHASE2.md."
+          gh release create "$tag" Vayeshev-Codex-0.4.0.apk --target "$GITHUB_SHA" --title "Vayeshev Codex phone test ${GITHUB_RUN_NUMBER}" --notes "Simplified spoken practice 0.4.0: app opens to Start practice. Hear the whole pasuk, lein it back, get brief provisional melody feedback, and say play next, let's repeat, pause, continue, or stop. No calibration/timing-approval setup gate. Commands are also recognized during short reading turns; not during reference playback. Havara is not certified. Built-in offline instructions and command model included. Phone/Tesla validation remains pending. Install over Vayeshev Codex to keep progress."

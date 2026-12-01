@@ -1,3 +1,5 @@
+Current version: **0.4.0 — Start practice**. The phone opens directly to spoken, interactive practice: listen, lein, hear a brief melody suggestion, then say next or repeat. No calibration gate. See [PHASE2.md](PHASE2.md) for the current flow and honest limits.
+
 Current update: **0.3.1** fixes the confirmed missing-voice car blocker and adds built-in spoken instructions and offline command windows. See [PHASE2.md](PHASE2.md) for the parked-car test.
 
 # Vayeshev Codex — Phase 2 test build
