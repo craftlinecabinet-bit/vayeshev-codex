@@ -1,3 +1,5 @@
+Current update: **0.3.1** fixes the confirmed missing-voice car blocker and adds built-in spoken instructions and offline command windows. See [PHASE2.md](PHASE2.md) for the parked-car test.
+
 # Vayeshev Codex — Phase 2 test build
 
 **Current update: 0.3.0.** Includes experimental microphone feedback and car practice. Start with [PHASE2.md](PHASE2.md) for setup, limitations and phone/car acceptance checks. Install over the existing Codex app; recordings and progress stay separate from Claude’s version.

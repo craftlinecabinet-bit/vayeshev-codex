@@ -17,3 +17,6 @@ private/
 local-audio/
 build-logs/
 delivery/
+
+android/app/src/main/assets/command-model/
+!android/app/src/main/assets/prompts/*.wav

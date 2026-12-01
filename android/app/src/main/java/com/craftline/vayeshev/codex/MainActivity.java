@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
   registerPlugin(LibraryAudioPlugin.class);
   registerPlugin(LeinAudioPlugin.class);
   super.onCreate(savedInstanceState);
+  setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
  }
 }
 

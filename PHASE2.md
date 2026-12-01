@@ -1,6 +1,6 @@
 # Phase 2 — phone and parked-car test
 
-Version 0.3.0 is an independent **Vayeshev Codex** update. Install it over the existing Codex app, without uninstalling. Saved recordings and learning progress remain. Claude's app is unchanged.
+Version 0.3.1 is an independent **Vayeshev Codex** update. Install it over the existing Codex app, without uninstalling. Saved recordings and learning progress remain. Claude's app is unchanged.
 
 This is a test build, not a claim that Phase 2 has passed on your phone. Melody feedback is experimental. Vowels, consonants and stress need your own check. All shipped word timings remain unapproved; car results using those estimates are spoken as provisional and **do not automatically change progress**.
 
@@ -18,13 +18,13 @@ The reference word times can be checked in the reader's **More → Timing checke
 ## First car test — while parked
 
 1. Connect the phone to the Tesla's Bluetooth media audio. Open **Car → Open car mode → Sound check**.
-2. Run all four steps: spoken prompt, high/low beeps, reference recording, and phone-microphone recording/replay. Mark **Heard in car** or **Not heard / call mode**. The car must stay in media/music mode, including during recording.
+2. Run the first four steps: spoken prompt, high/low beeps, reference recording, and phone-microphone recording/replay. Mark **Heard in car** or **Not heard / call mode**. The car must stay in media/music mode, including during recording.
 3. In **Car**, choose **Listen and repeat**, one aliyah, and **10** pesukim. Tap **Start car session**. The app keeps the screen awake while active. It plays weak/new pesukim twice, leaving a repeat pause.
 4. After that passes, try **Test me** with the three calibration examples approved. The loop announces the pasuk, gives the prior-pasuk cue, records after a beep, gives provisional or checked feedback, and allows at most two retries. **Trouble words only** limits the choice to pesukim with marked trouble words.
 5. Trigger a navigation announcement or incoming call while parked. Verify the recording stops and does not save an interrupted attempt. A transient navigation interruption is intended to resume the current pasuk after audio focus returns. A full focus loss, call or app switch can require **Resume session**.
-6. Use **Pause** or **Stop session** before changing setup. Keep the app on screen. Screen-off operation, steering-wheel controls and voice commands are not included.
+6. Use **Pause** or **Stop session** before changing setup. Keep the app on screen. Screen-off operation and steering-wheel controls are not included. After each turn the app announces a command window: say again, next, play it, or stop after the beep. Commands are not heard during playback or leining. Silence advances automatically.
 
-Spoken prompts require an installed offline English Android text-to-speech voice. The app reports when one is unavailable. It does not upload recordings or use a cloud speech service. A quiet parked-car test is required before trying a drive; no screen interaction should be needed during the ten-pasuk loop.
+Spoken instructions are packaged in this update and need no Android voice installation. Voice commands use the included Vosk English model locally through the phone microphone. It does not upload recordings or use a cloud speech service. A quiet parked-car test is required before trying a drive; no screen interaction should be needed during the ten-pasuk loop.
 
 ## Maftir reference
 
@@ -40,7 +40,7 @@ A focused TorahDownloads search found the Shabbos Chanukah **haftorah**, but did
 - Repeat with Bluetooth connected: phone microphone in **Report**, media mode maintained, audio through the car.
 - Run10pesukim without touching the screen; verify it stays awake and completes the session.
 - Pause/resume, interruption, and Stop during a permission prompt must not restart recording unexpectedly.
-- Close and reopen; calibration, sound-test answers, references and progress remain. Try saved audio and an installed offline voice in airplane mode.
+- Close and reopen; calibration, sound-test answers, references and progress remain. Try saved audio and built-in instructions/voice commands in airplane mode.
 - **Report → Copy report** captures Phase2 state, microphone permission, last route, audio mode and recent errors.
 
 Phase2 remains unaccepted until Michael performs these real-device checks. Synthetic and mocked tests cannot verify Tesla routing, microphone quality, silence detection in road noise, or real-voice melody accuracy.
@@ -55,3 +55,13 @@ Phase2 remains unaccepted until Michael performs these real-device checks. Synth
 - Independent reviewer initially found four P1 issues (permission cancellation, lost resume position, unchecked automatic grading and duplicate corrected results). Those findings were reported to Michael and fixed; follow-up status is in TEST-STATUS.md.
 
 Android implementation references: [MediaCodec](https://developer.android.com/reference/android/media/MediaCodec), [PCM output format](https://developer.android.com/reference/android/media/MediaFormat#KEY_PCM_ENCODING), [TextToSpeech](https://developer.android.com/reference/android/speech/tts/TextToSpeech).
+
+## December 1 car-audio update (0.3.1)
+
+Michael reported all app audio silent in Tesla, other phone music working, and no call-mode switch. His copied Report confirmed Offline English prompts: false and repeated missing-voice errors before any media output was observed. Every sound-check step first required that Android voice, so its failure prevented even the beep and reference tests. Those checks now run independently. Instructions are bundled English audio and use the same media player as recordings, with a short lead-in for Bluetooth startup. The phone volume buttons control media volume.
+
+In **Sound check**, choose **Play sound through**, then the Tesla output if Automatic is silent. **Report** shows media volume, mute state, connected outputs, selected output, actual last output and errors. Selecting an unavailable speaker raises an explicit error. The selection also applies to the reader. The app does not change system call mode or force loud volume.
+
+**Run step 5** tests voice commands while parked. Speak after the beep. Commands are accepted only in a 4.5-second window, use an exact four-command vocabulary, and reject low-confidence recognition. No command means next. Again repeats the same pasuk; play it plays the reference and reopens the command window (at most five successive replays); stop ends the session. Start/resume still require a tap while parked. This is not continuous voice control. Phone and road-noise accuracy remain unverified.
+
+The APK is larger because its offline voice model is included. No speech recording is uploaded. Vosk/model sources and licenses are in VOICE-NOTICES.md. Phone/Tesla acceptance is still required; desktop checks do not prove car audio works.
