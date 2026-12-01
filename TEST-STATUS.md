@@ -27,3 +27,5 @@ Follow-up review confirmed the answer clues and initial mixing fixes. It found t
 - Car/Bluetooth routing and screen-off playback. The original sound-test screen is retained; foreground-only Phase1 pauses in the background.
 - Microphone grading, car drills and maftir reference recording are Phase2, not promised in this build.
 - Browser offline launch is not provided; native screens are bundled offline.
+
+Final focused reviewer recheck: **both remaining P2 findings closed** in `main-CqhLkSz3.js`. All-future reviews return wait. Friday blockage resolves with two ungraded interludes for one learned verse or one interlude for two learned verses. Finishing an interlude does not change mastery, due dates, counts or reviewRun. No remaining defects found in that focused recheck. Phone and human timing acceptance remain pending.
