@@ -1,4 +1,6 @@
-# Vayeshev Codex — Phase 1 test build
+# Vayeshev Codex — Phase 2 test build
+
+**Current update: 0.3.0.** Includes experimental microphone feedback and car practice. Start with [PHASE2.md](PHASE2.md) for setup, limitations and phone/car acceptance checks. Install over the existing Codex app; recordings and progress stay separate from Claude’s version.
 
 An independent app for Michael to compare with Claude's version. Package `com.craftline.vayeshev.codex`, display name **Vayeshev Codex**. Its repository, signing key, recordings and progress are separate. This update installs over the earlier Codex test; do not uninstall it first. Claude's checkout and app are unchanged.
 
@@ -8,7 +10,7 @@ Michael reported that the Step 0 APK worked on his phone. The car test is still 
 
 ## Start here
 
-1. Install `Vayeshev-Codex-0.2.1.apk` over Vayeshev Codex.
+1. Install `Vayeshev-Codex-0.3.0.apk` over Vayeshev Codex.
 2. Open **More → Recordings → Download the recordings**. There are seven recordings, about 26 MB. The first recording from Step 0 is reused if already verified.
 3. Choose your cholam on **Today**, then tap **Continue**. Learn a pasuk with all marks, then without trop, then from scroll letters. Quizzes and new learning alternate.
 4. Use **Index** to find any of the 129 pesukim by reference or Hebrew letters. On a pasuk, **Trop**, **Vowels** and **Scroll** affect that pasuk only.
@@ -25,7 +27,7 @@ Michael reported that the Step 0 APK worked on his phone. The car test is still 
 - JSON progress/timing export and validated import. Saved native backup plus browser-local progress. Recordings are not in these JSON backups.
 - Diagnostics, copy report, and the original sound/microphone test under **Car**.
 
-Microphone grading, hands-free car drills and recording a maftir reference belong to Phase 2. Maftir already has text and quizzes but no reference audio. Keep the app open while listening; backgrounding or an audio interruption pauses playback.
+Microphone feedback, car drills and personal maftir references are now included as Phase 2 test features; see PHASE2.md. Maftir already has text and quizzes but no reference audio. Keep the app open while listening; backgrounding or an audio interruption pauses playback.
 
 ## Timing review — still required
 

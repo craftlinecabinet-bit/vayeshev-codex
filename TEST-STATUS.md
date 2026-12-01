@@ -33,3 +33,9 @@ Final focused reviewer recheck: **both remaining P2 findings closed** in `main-C
 ## Playback-speed update 0.2.1
 
 Michael requested faster choices instead of slow playback. Both speed menus and the Android playback validation now allow 1x, 1.5x, 2x, 2.5x, 3x. Existing 0.7x/0.85x saved settings migrate to1x without discarding progress; all faster choices round-trip in backups. Eleven Node tests and web build passed. Pitch-preserving playback remains enabled; actual sound quality at high speeds needs Michael's phone check.
+
+## Phase 2 update 0.3.0
+
+Native compile, Android unit tests and release lint passed. Five TuneAnalyzer synthetic tests passed;18Node tests passed, including a ten-turn car simulation using mocked native audio. Browser layout checked at390x844. Native phone/Tesla behavior and real-voice accuracy remain unverified; see PHASE2.md.
+
+Independent reviewer Ptolemy initially blocked release for4P1findings: Stop could lose a pending permission race; interruption/background events lost the saved pasuk; unchecked timings could produce automatic grades; and correcting a saved false flag duplicated reviews and retained the mistake. All were reported and fixed, with regression tests for cancellation, grade replacement and provisional-grade exclusion. The follow-up reviewer reproduced all four cases against actual TypeScript with mocked native calls and found **no remaining blockers in those focused reproductions**. Automatic focus recovery and actual Android routing still need phone/car testing.
