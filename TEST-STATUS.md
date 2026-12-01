@@ -29,3 +29,7 @@ Follow-up review confirmed the answer clues and initial mixing fixes. It found t
 - Browser offline launch is not provided; native screens are bundled offline.
 
 Final focused reviewer recheck: **both remaining P2 findings closed** in `main-CqhLkSz3.js`. All-future reviews return wait. Friday blockage resolves with two ungraded interludes for one learned verse or one interlude for two learned verses. Finishing an interlude does not change mastery, due dates, counts or reviewRun. No remaining defects found in that focused recheck. Phone and human timing acceptance remain pending.
+
+## Playback-speed update 0.2.1
+
+Michael requested faster choices instead of slow playback. Both speed menus and the Android playback validation now allow 1x, 1.5x, 2x, 2.5x, 3x. Existing 0.7x/0.85x saved settings migrate to1x without discarding progress; all faster choices round-trip in backups. Eleven Node tests and web build passed. Pitch-preserving playback remains enabled; actual sound quality at high speeds needs Michael's phone check.

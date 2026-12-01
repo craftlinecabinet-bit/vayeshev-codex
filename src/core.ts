@@ -64,8 +64,8 @@ export function validateProgress(raw:any,questions:Question[]):Progress{
  for(const [key,val] of Object.entries(raw.trouble)){const [vi,wi]=key.split(':').map(Number);if(!validVi(vi)||!Number.isInteger(wi)||wi<0||wi>100||typeof val!=='boolean')return fail();}
  if(!raw.recent.every(validVi)||!validVi(raw.lastVerse)||typeof raw.lastType!=='string'||!Number.isInteger(raw.reviews)||raw.reviews<0)return fail();
  for(const [date,val] of Object.entries(raw.daily)){const d=val as any;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!d||![d.right,d.wrong].every(n=>Number.isInteger(n)&&n>=0))return fail();}
- const s=raw.settings;if(!['','o','oy','ey'].includes(s.cholam)||!['all','no-trop','scroll'].includes(s.defaultMode)||![1,.85,.7].includes(s.speed)||!['colors','names','transliteration','repeat'].every(k=>typeof s[k]==='boolean'))return fail();
- return JSON.parse(JSON.stringify(raw));
+ const s=raw.settings;if(!['','o','oy','ey'].includes(s.cholam)||!['all','no-trop','scroll'].includes(s.defaultMode)||![1,1.5,2,2.5,3,.85,.7].includes(s.speed)||!['colors','names','transliteration','repeat'].every(k=>typeof s[k]==='boolean'))return fail();
+ const result=JSON.parse(JSON.stringify(raw));if(result.settings&&[.7,.85].includes(result.settings.speed))result.settings.speed=1;return result;
 }
 export function validateTimings(raw:any,data:Data):Timings{
  if(!raw||raw.version!==1||!raw.aliyos||Object.keys(raw.aliyos).length!==7)throw new Error('Timing file must contain all seven recordings.');

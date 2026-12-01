@@ -47,3 +47,8 @@ test('timing nudges move a shared boundary without overlap or retaining a stale 
 test('no bridge when everything is future-due; Friday uses ungraded bridges to unblock small queues',async()=>{
  const {chooseActivity}=await import('../src/core.ts');const now=Date.parse('2026-12-04T10:00:00-05:00'),p=newProgress();[0,1].forEach(vi=>learnVerse(p,vi,questions,now));p.recent=[0,1];let a=chooseActivity(questions,p,now,129);assert.equal(a.kind,'bridge');assert.ok(!p.recent.includes(a.question.vi));p.recent=[1,a.question.vi];a=chooseActivity(questions,p,now,129);assert.equal(a.kind,'review');for(const i of Object.values(p.items))i.due=now+3600000;assert.equal(chooseActivity(questions,p,now,129).kind,'wait');
 });
+test('faster speeds survive backup restore and old slower settings migrate without losing progress',()=>{
+ for(const speed of [1,1.5,2,2.5,3]){const p=newProgress();p.settings.speed=speed;p.reviews=12;assert.equal(validateProgress(p,questions).settings.speed,speed);}
+ for(const speed of [.7,.85]){const p=newProgress();p.settings.speed=speed;p.reviews=12;const restored=validateProgress(p,questions);assert.equal(restored.settings.speed,1);assert.equal(restored.reviews,12);assert.equal(p.settings.speed,speed);}
+ const p=newProgress();p.settings.speed=10;assert.throws(()=>validateProgress(p,questions));
+});

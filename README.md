@@ -8,7 +8,7 @@ Michael reported that the Step 0 APK worked on his phone. The car test is still 
 
 ## Start here
 
-1. Install `Vayeshev-Codex-0.2.0.apk` over Vayeshev Codex.
+1. Install `Vayeshev-Codex-0.2.1.apk` over Vayeshev Codex.
 2. Open **More → Recordings → Download the recordings**. There are seven recordings, about 26 MB. The first recording from Step 0 is reused if already verified.
 3. Choose your cholam on **Today**, then tap **Continue**. Learn a pasuk with all marks, then without trop, then from scroll letters. Quizzes and new learning alternate.
 4. Use **Index** to find any of the 129 pesukim by reference or Hebrew letters. On a pasuk, **Trop**, **Vowels** and **Scroll** affect that pasuk only.
@@ -19,7 +19,7 @@ Michael reported that the Step 0 APK worked on his phone. The car test is still 
 - Today, searchable Index, pasuk reader, word details, Tikkun, trop guide, plan and settings.
 - Independent marks per pasuk, hold-to-peek, a three-second single-word peek when marks are hidden (tap the word again for details), rehearsal trouble-word marking.
 - Seven native downloads verified by exact byte length, SHA-256 and duration within one second. Files remain in private app storage. Playback streams from the file without decoding the whole recording into memory.
-- Pasuk/word playback, global player, previous/next, 1x/0.85x/0.7x pitch-preserving speed, listening through an aliyah, and a repeat pause of 1.25 times the pasuk's playback length.
+- Pasuk/word playback, global player, previous/next, 1x/1.5x/2x/2.5x/3x pitch-preserving speed, listening through an aliyah, and a repeat pause of 1.25 times the pasuk's playback length.
 - Nine quiz types, immediate reasons, missed-word tracking and spaced reviews. Practice hides colors, trop-name overlays and reading hints so these cannot reveal an answer. A peek keeps the item in short review.
 - New learning is mixed after eight reviews or when at most one eligible review remains. A bridge review from another learned pasuk avoids getting stuck behind the last-two-pesukim rule. Friday is reserved for rehearsal; review due dates are capped at December 4, 11 am New York.
 - JSON progress/timing export and validated import. Saved native backup plus browser-local progress. Recordings are not in these JSON backups.
