@@ -1,15 +1,29 @@
-# First test app — verification status
+# Phase 1 verification — November 30, 2026
 
-Prepared November 30, 2026. This is an independent Codex build, not a change to Claude's app.
+Status: built for Michael's phone testing. Not accepted as finished Phase 1: all 112 timing candidates need listening review and the new APK needs the phone checklist. Michael confirmed the earlier Step 0 APK worked; car test still pending.
 
-Local checks passed: TypeScript and production web build, Android release compilation, release lint (zero errors, non-blocking template/dependency/icon warnings), and three focused native unit tests for safe playback ranges and the exact three-second WAV header. The signed APK passes Android v2 signature verification. Package and display-name inspection confirm the separate app identity. ZIP integrity passes, and no MP3, WAV or signing-key files are in the APK.
+## Automated and desktop checks
 
-Browser-only review: the preview loads, the Hebrew pasuk renders, Diagnostics navigation succeeds, and a 390-pixel viewport has no horizontal overflow. This does not test the native audio bridge.
+- Ten Node tests: all129 reading items and9quiz types, valid choices/no divine-name word quizzes, independent marks/kri display, missed-item recovery, peek/deadline, recent-verse exclusion, malformed backup rejection, new-learning mix/queue recovery, ease floor, shared timing-boundary edits. (Some assertions share a test.)
+- Data: 129 verses, 1,537 words, 5,664 unique questions; exact seven recording manifests and complete structurally valid112pasuk/word timing candidates.
+- TypeScript and Vite build passed. Android unit tests and release lint passed (0 errors; 33 warnings, including existing resource and framework warnings).
+- Browser at390x844: Hebrew rendering, learning fade sequence, index129rows/search39:8, per-pasuk trop independence, word sheet, quiz feedback and automatic new material.
+- Browser real Rishon MP3 imported and hash verified; pasuk playback, global player across tabs and timing-edge playback exercised. Diagnostics copied; saved progress survived reload. These are browser observations, not native phone claims.
 
-An independent reviewer inspected only the APK, build/check outputs and README. Findings: artifact ready for phone testing, but Step 0 is not verified end to end. The reviewer found a missing release link in the installation instructions; the README now includes it. The reviewer did not test sound or microphone hardware, nor independently compare Claude's signing certificate.
+## Independent review
 
-The source MP3 has been checked locally for exact size, SHA-256 and duration. Local speech analysis identified the first pasuk, but its boundaries remain provisional until Michael listens. The UI allows adjustment and reports that confirmation is pending.
+Reviewer Ohm was given the definition of done and built outputs, without prior implementation context. Initial review withheld acceptance:
 
-Pending on Michael's Android phone: installation alongside Claude's app, reference playback, permission handling, three-second recording and audible replay, reopen/offline persistence, Copy report, and actual input/output routing. Pending in his parked Tesla: all sounds heard over media Bluetooth, microphone input from the phone, and no switch to call mode. Do not label these passed before Michael confirms.
+1. P1: trop colors leaked clues in551of1,521trop questions. Fixed: no colors, trop names or reading hints in practice; hidden trop also disables colors in the reader.
+2. P1: last-two-verse exclusion could permanently stall a queue with just one or two learned verses. Fixed: the activity planner introduces a new pasuk when the eligible queue is small, and can use a bridge read from a different learned pasuk.
+3. P2: automatic new-material mixing absent. Fixed: introduce new learning after eight reviews or at most one eligible due question, with immediate first test.
 
-Full trainer features are intentionally gated on those first phone results.
+Follow-up review confirmed the answer clues and initial mixing fixes. It found two additional P2 issues: bridge reads could grant mastery without waiting, and a Friday queue with fewer than three learned verses could remain blocked. Fixed: bridge reads run only to unblock existing due items, award no mastery or scheduling credit, and can use an ungraded rehearsal interlude from another pasuk on Friday. Regression test added.
+
+## Not verified / intentionally deferred
+
+- Human timing targets (pasuk start within0.15s, word starts around0.1s). All flags remain unchecked; confidence is not timing accuracy.
+- Native phone download/persistence/airplane mode, long playback and timing stop accuracy. Use README checklist1–7and11–13 equivalents.
+- Car/Bluetooth routing and screen-off playback. The original sound-test screen is retained; foreground-only Phase1 pauses in the background.
+- Microphone grading, car drills and maftir reference recording are Phase2, not promised in this build.
+- Browser offline launch is not provided; native screens are bundled offline.

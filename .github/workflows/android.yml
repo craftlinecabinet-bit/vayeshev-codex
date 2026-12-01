@@ -21,7 +21,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: npm ci && npm run sync
+      - run: npm ci && npm test && npm run sync
       - name: Restore permanent signing key
         env:
           KEY_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -38,14 +38,14 @@ jobs:
           export VAYESHEV_VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))
           ./gradlew --no-daemon :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
       - name: Save install file
-        run: cp android/app/build/outputs/apk/release/app-release.apk Vayeshev-Codex-0.1.0.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk Vayeshev-Codex-0.2.0.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Vayeshev-Codex
-          path: Vayeshev-Codex-0.1.0.apk
+          path: Vayeshev-Codex-0.2.0.apk
       - name: Publish separate release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="codex-test-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" Vayeshev-Codex-0.1.0.apk --target "$GITHUB_SHA" --title "Vayeshev Codex phone test ${GITHUB_RUN_NUMBER}" --notes "Independent Codex build. Install alongside Claude's app. Phone and Tesla acceptance checks are still required; see README."
+          gh release create "$tag" Vayeshev-Codex-0.2.0.apk --target "$GITHUB_SHA" --title "Vayeshev Codex phone test ${GITHUB_RUN_NUMBER}" --notes "Phase 1 learning build. Independent Vayeshev Codex app; updates the Codex test without changing Claude's app. All seven recording timings are review candidates, not yet checked by Michael. Phone and car acceptance checks remain pending; see README."

@@ -1,6 +1,20 @@
 {
-  "name": "vayeshev-codex", "version": "0.1.0", "private": true, "type": "module",
-  "scripts": {"build":"tsc && vite build", "sync":"npm run build && cap sync android"},
-  "dependencies": {"@capacitor/core":"8.6.3", "@capacitor/android":"8.6.3"},
-  "devDependencies": {"@capacitor/cli":"8.6.3", "typescript":"~5.9.3", "vite":"^7.2.2"}
+  "name": "vayeshev-codex",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/prepare.mjs && tsc && vite build",
+    "sync": "npm run build && cap sync android",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.3",
+    "@capacitor/android": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  }
 }

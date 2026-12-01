@@ -1,0 +1,58 @@
+[
+  {
+    "aliyah": 1,
+    "shiur": 1005617,
+    "name": "Rishon",
+    "bytes": 2853129,
+    "duration": 174.414,
+    "sha256": "afaff074e4f29a56ff8cadd375c74aa2af983c7ee6a2a09871ff9d8c4e7ef1d1"
+  },
+  {
+    "aliyah": 2,
+    "shiur": 1005618,
+    "name": "Sheni",
+    "bytes": 2444785,
+    "duration": 148.893,
+    "sha256": "9d8e894afa4d9768f7580f8865077a835971d41700ed3dc92d014b9b8b4d75fc"
+  },
+  {
+    "aliyah": 3,
+    "shiur": 1005619,
+    "name": "Shlishi",
+    "bytes": 3155833,
+    "duration": 193.332,
+    "sha256": "bf43eb7ed31a1d51b6a6cff68d775f3be7ba9ce65abb6cbfba0fc2112f7aa7d3"
+  },
+  {
+    "aliyah": 4,
+    "shiur": 1005620,
+    "name": "Revi'i",
+    "bytes": 6732310,
+    "duration": 416.862,
+    "sha256": "fea1cc6b63da1bd51dbcbf6972aebcf56013a8e98ddd90eb80b3d7f40c5ced9d"
+  },
+  {
+    "aliyah": 5,
+    "shiur": 1005621,
+    "name": "Chamishi",
+    "bytes": 1685035,
+    "duration": 101.407,
+    "sha256": "7bf2ff234245c681764a9276ef73f7a8f82032d78795032249b20105b9483122"
+  },
+  {
+    "aliyah": 6,
+    "shiur": 1005622,
+    "name": "Shishi",
+    "bytes": 4049430,
+    "duration": 249.182,
+    "sha256": "af318834243aaf7046d5613b6b91d4eee3601dc15ff71542272c32667b272dc9"
+  },
+  {
+    "aliyah": 7,
+    "shiur": 1005623,
+    "name": "Shevi'i",
+    "bytes": 5325041,
+    "duration": 328.908,
+    "sha256": "222faf78e669c32d451af55bff0ae7ed45dedbd0c0f12df65800228f394710ba"
+  }
+]
